@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With no coordinates the ambient module is zero and its sole subspace is the zero subspace.",
+      "clause": "binary-ambient",
+      "conclusion": "The submodule type represents exactly the projective space of subspaces used in the binary question.",
+      "definitions": "The ambient module is the space of coordinate functions on a set of n elements over the field with two elements.",
+      "dependencies": "Mathlib supplies the two-element field, finite-coordinate modules, and the type of their submodules.",
+      "hypotheses": "The ambient type ranges over all submodules. Neither constant dimension nor a minimum distance is assumed.",
+      "nonvacuity": "The ambient space always contains its zero subspace. For positive dimension it also contains distinct nonzero subspaces.",
+      "quantifiers": "The outer natural-number binder runs through every nonnegative ambient dimension.",
+      "scope_and_credit": "Braun, Etzion and Vardy fix the binary field for linear codes in Section Three and for Open Problem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal subspaces have distance zero. The distance from the zero subspace is the dimension of the other subspace.",
+      "clause": "subspace-distance",
+      "conclusion": "The Lean function calculates the source distance using integer arithmetic, preserving its value without truncated subtraction.",
+      "definitions": "The infimum of two submodules is their intersection. The formula subtracts twice its dimension from the sum of the two dimensions.",
+      "dependencies": "Mathlib finrank over the same field computes all three dimensions. No metric structure is imported as an extra assumption.",
+      "hypotheses": "All three dimensions are finite since the subspaces lie in the same finite-dimensional binary ambient space.",
+      "nonvacuity": "The function is defined even for the only available pair in dimension zero and gives zero for that pair.",
+      "quantifiers": "The distance is defined for any ordered pair of ambient subspaces, whether or not either belongs to a code.",
+      "scope_and_credit": "The distance is Equation One of Section One on printed page two of Braun, Etzion and Vardy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set fails the bottom-membership requirement. The singleton of the zero subspace supports the trivial operation.",
+      "clause": "closed-abelian-code-operation",
+      "conclusion": "These are the group laws in the source once the self-inverse law in the next clause supplies inverses.",
+      "definitions": "The witness of bottom membership gives the zero codeword. A subtype-valued operation makes closure of code addition explicit.",
+      "dependencies": "Only the set subtype and bottom submodule are needed. The operation is chosen on the code, not prescribed by the ambient module.",
+      "hypotheses": "The operation must be associative and commutative, and the zero subspace must be a left and right identity.",
+      "nonvacuity": "Basis-subset spans with symmetric difference give a witness for every ambient dimension.",
+      "quantifiers": "For a particular set of subspaces there must exist one binary operation, with the group laws holding for all its codewords.",
+      "scope_and_credit": "Definition Two on printed page seven requires an abelian code group with the zero subspace as identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero codeword is its own inverse too. The trivial code in dimension zero satisfies the law.",
+      "clause": "self-inverse",
+      "conclusion": "Every codeword is its own inverse, completing the abelian group required by the source definition.",
+      "definitions": "Self-addition gives the subgroup identity represented by the zero subspace. This is the self-inverse property.",
+      "dependencies": "The identity in this clause is the subtype inhabitant introduced by the bottom-membership witness.",
+      "hypotheses": "The law belongs to the same operation as the group laws. There is no assumption about ordinary submodule sum.",
+      "nonvacuity": "Symmetric difference of a set with itself is empty, so the coordinate construction satisfies the law.",
+      "quantifiers": "Every codeword, including the zero codeword, is paired with itself under the one chosen code operation.",
+      "scope_and_credit": "Braun, Etzion and Vardy state self-inversion in Definition Two and explain the equivalent self-addition law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Translation by zero is the identity. Equal input words translate to equal output words and both distances then vanish.",
+      "clause": "translation-isometry",
+      "conclusion": "Translation by any codeword preserves the distance between any two codewords, as required for linearity.",
+      "definitions": "The subtype values of the two operation outputs are ambient submodules, so the same subspace distance applies to them.",
+      "dependencies": "The condition uses the integer distance already defined and the operation witnessing the group laws.",
+      "hypotheses": "The isometry condition uses the existing code group operation and does not postulate a separate family of maps.",
+      "nonvacuity": "On spans of basis subsets the distance counts their symmetric difference, which is invariant under a common translation.",
+      "quantifiers": "For every translating codeword and every pair of codewords, the distance of the translated pair must equal the original distance.",
+      "scope_and_credit": "This is Definition Three on printed page eight, which distinguishes linear codes from quasi-linear codes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the sole admissible code is the singleton zero code and the bound is one.",
+      "clause": "universal-upper-bound",
+      "conclusion": "Every binary linear subspace code has at most two to the power of the ambient dimension many codewords.",
+      "definitions": "Natural cardinality counts the elements of the subtype of codewords. The right side is the integer power of two taken in the natural numbers.",
+      "dependencies": "The ambient vector set is finite, so all its subspaces form a finite set and natural cardinality is the intended finite count.",
+      "hypotheses": "Only the stated code axioms are required. In particular, the whole ambient space need not be a codeword and closure under intersections is not required.",
+      "nonvacuity": "The coordinate code witnesses the linear-code premise and attains the proposed bound in every dimension.",
+      "quantifiers": "For every natural dimension and every subset of the binary projective space, the implication applies whenever that subset is a linear code.",
+      "scope_and_credit": "This is the unresolved upper-bound assertion in Open Problem One. The later intersection-closed bound has an additional premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty basis in dimension zero yields the singleton code and attains one codeword.",
+      "clause": "attainment-in-every-dimension",
+      "conclusion": "The existence of a linear code of exactly the proposed size makes the simultaneous upper bound a sharp maximum.",
+      "definitions": "Distinct subsets of a basis have distinct spans, and their group operation is given by symmetric difference of basis subsets.",
+      "dependencies": "Theorem Six in the source proves the coordinate construction. The frozen target states its result as a conjunct.",
+      "hypotheses": "A basis exists in every finite dimension. The construction uses the same definition of linear code as the upper bound.",
+      "nonvacuity": "All basis subsets supply explicit witnesses, with the empty subset supplying the zero codeword.",
+      "quantifiers": "For each dimension there exists a code with the required cardinality. The code may depend on the dimension.",
+      "scope_and_credit": "Attainment is due to Braun, Etzion and Vardy in Theorem Six on printed page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only zero-dimensional code has size one, so dimension zero cannot supply a counterexample.",
+      "clause": "prescribed-counterexample",
+      "conclusion": "Negating the target gives a violating code because the attainment conjunct is already true. Restricting to a subgroup of the prescribed rank yields an exact-size witness, and such a witness immediately violates the upper bound.",
+      "definitions": "The finite self-inverse abelian code group is a vector space over the two-element field, so its group rank determines its cardinality.",
+      "dependencies": "Proposition Two on printed page eight and the paragraph following Definition Three justify the power-of-two size and restriction of the same isometric addition.",
+      "hypotheses": "Any size strictly above the proposed maximum must have group rank at least one more than the ambient dimension.",
+      "nonvacuity": "Attainment in every dimension rules out refuting the target solely by a failure to exhibit a code of the proposed size.",
+      "quantifiers": "A refutation requires a witness in some nonnegative dimension. The proof direction must hold in every dimension.",
+      "scope_and_credit": "The exact-size alternative is part of Open Problem One. The Lean proposition fixes its positive side for proof or disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "df99ccc40a9ed2b9860599156ea78c887076e42a87866845e1610218fa770647",
+  "repository": "lean4human/L4H-20261211-070354-E00F-BraunEtzionVardyMaximumBinaryLinearSubspaceCodeSize",
+  "reviewer_operation": "site-review-6FAu7zg_CSQkyXVNWwuSeMgyO_gS6fAbI3R_JIDwM_A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchors cover the binary ambient field and all dimensions, the subspace distance, the closed abelian code operation with its specified identity, self-inversion and translation isometry, the bound for every code, attainment in every dimension and the original exact-size counterexample alternative. Attainment follows from Theorem Six. A violation of the upper bound yields the requested exact size by passing to a subgroup under the same operation. The manuscript and target retain every premise of Definitions Two and Three and impose no additional intersection or ambient-codeword condition.",
+  "source_digest": "8e6e1654a30411d2f92a087007beb4c8985f2c43114cdd4bbccd3ce486c57286",
+  "target_id": "proposition"
+}
