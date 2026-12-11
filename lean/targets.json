@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-070354-E00F-BraunEtzionVardyMaximumBinaryLinearSubspaceCodeSize",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every nonnegative integer $n$, the maximum cardinality of a linear subspace code in $\\mathbb F_2^n$ is $2^n$, or exhibit a nonnegative integer $n$ and a linear subspace code in $\\mathbb F_2^n$ with exactly $2^{n+1}$ codewords.\n\nTheorem Six gives a code of size $2^n$ in every dimension by taking the spans of subsets of a basis and using symmetric difference on the basis subsets. Thus the assertion to prove is that every binary linear subspace code $\\mathcal U$ in ambient dimension $n$ satisfies $|\\mathcal U|\\le 2^n$. A larger code would have cardinality $2^m$ for some $m\\ge n+1$, and a subgroup of rank $n+1$ under the same code addition would give a counterexample of the prescribed size.",
+          "title": "Braun–Etzion–Vardy’s open problem on the maximum size of binary linear subspace codes",
+          "value": "The problem asks for a sharp bound on the size of codes whose words are binary subspaces and whose translations preserve subspace distance."
+        },
+        "zh": {
+          "statement": "证明对每个非负整数 $n$，$\\mathbb F_2^n$ 中线性子空间码的最大基数是 $2^n$，或者给出一个非负整数 $n$ 和一个 $\\mathbb F_2^n$ 中恰有 $2^{n+1}$ 个码字的线性子空间码。\n\n定理六取一组基的各个子集所张成的子空间，用基子集的对称差定义码加法，从而在每个维数中都给出大小为 $2^n$ 的码。因此，待证断言是环境维数为 $n$ 的每个二元线性子空间码 $\\mathcal U$ 都满足 $|\\mathcal U|\\le 2^n$。若存在更大的码，其基数必为 $2^m$，其中 $m\\ge n+1$。在同一码加法下取秩为 $n+1$ 的子群，即得到原问要求的大小的反例。",
+          "title": "Braun–Etzion–Vardy 二元线性子空间码的最大基数问题",
+          "value": "此题要求确定二元向量空间中由子空间作为码字、且码加法平移保持子空间距离的码的精确最大基数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael Braun",
+          "Tuvi Etzion",
+          "Alexander Vardy"
+        ],
+        "locator": "Open Problem One in Section Five on page fifteen of the first arXiv version of Linearity and Complements in Projective Space. Section Three introduces the question and the binary code axioms on pages seven to ten.",
+        "path": "README.md",
+        "prior_credit": "Michael Braun, Tuvi Etzion and Alexander Vardy posed the binary problem and proved attainment by a coordinate construction. Pranab Basu and Navin Kashyap later recorded the formulation over all finite fields, credited the original authors, and proved the upper bound for codes closed under intersection.",
+        "revision": "bd956db34488b3783c986c3e8845cce0eadaf002",
+        "sha256": "8e6e1654a30411d2f92a087007beb4c8985f2c43114cdd4bbccd3ce486c57286"
+      },
+      "state": "preparing",
+      "target_digest": "96d3f6a2c5ed94bbfe3edabe4dc33c8204ab19930e0cc1f7b19bec4e4a1b3418"
+    }
+  }
 }
