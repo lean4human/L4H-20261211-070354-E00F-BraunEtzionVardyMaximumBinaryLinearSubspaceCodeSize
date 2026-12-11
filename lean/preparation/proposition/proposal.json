@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $\\mathcal P_2(n)$ be the set of all linear subspaces of $\\mathbb F_2^n$.",
+      "id": "binary-ambient",
+      "lean_fragment": "∀ n : ℕ,\n    let W := Submodule (ZMod 2) (Fin n → ZMod 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $X,Y\\in\\mathcal P_2(n)$, write\n$$\nd_S(X,Y)=\\dim X+\\dim Y-2\\dim(X\\cap Y).\n$$",
+      "id": "subspace-distance",
+      "lean_fragment": "let dS : W → W → ℤ := fun X Y =>\n      (Module.finrank (ZMod 2) X : ℤ) + Module.finrank (ZMod 2) Y -\n        2 * Module.finrank (ZMod 2) ↥(X ⊓ Y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $\\mathcal U\\subseteq\\mathcal P_2(n)$ is a linear subspace code if it contains the zero subspace $\\{0\\}$ and admits a binary operation $\\boxplus\\colon\\mathcal U\\times\\mathcal U\\to\\mathcal U$ making it an abelian group with identity $\\{0\\}$.",
+      "id": "closed-abelian-code-operation",
+      "lean_fragment": "let IsLinearCode : Set W → Prop := fun U =>\n      ∃ hzero : (⊥ : W) ∈ U, ∃ op : U → U → U,\n        let zero : U := ⟨⊥, hzero⟩\n        (∀ x y z : U, op (op x y) z = op x (op y z)) ∧\n        (∀ x y : U, op x y = op y x) ∧\n        (∀ x : U, op zero x = x ∧ op x zero = x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every $X\\in\\mathcal U$ must satisfy $X\\boxplus X=\\{0\\}$.",
+      "id": "self-inverse",
+      "lean_fragment": "(∀ x : U, op x x = zero) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same operation must satisfy\n$$\nd_S(X\\boxplus Y_1,X\\boxplus Y_2)=d_S(Y_1,Y_2)\n$$\nfor all $X,Y_1,Y_2\\in\\mathcal U$.",
+      "id": "translation-isometry",
+      "lean_fragment": "(∀ x y z : U, dS (op x y).val (op x z).val = dS y.val z.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus the assertion to prove is that every binary linear subspace code $\\mathcal U$ in ambient dimension $n$ satisfies $|\\mathcal U|\\le 2^n$.",
+      "id": "universal-upper-bound",
+      "lean_fragment": "(∀ U : Set W, IsLinearCode U → Nat.card ↥U ≤ 2 ^ n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorem Six gives a code of size $2^n$ in every dimension by taking the spans of subsets of a basis and using symmetric difference on the basis subsets.",
+      "id": "attainment-in-every-dimension",
+      "lean_fragment": "(∃ U : Set W, IsLinearCode U ∧ Nat.card ↥U = 2 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "or exhibit a nonnegative integer $n$ and a linear subspace code in $\\mathbb F_2^n$ with exactly $2^{n+1}$ codewords.\n\nTheorem Six gives a code of size $2^n$ in every dimension by taking the spans of subsets of a basis and using symmetric difference on the basis subsets. Thus the assertion to prove is that every binary linear subspace code $\\mathcal U$ in ambient dimension $n$ satisfies $|\\mathcal U|\\le 2^n$. A larger code would have cardinality $2^m$ for some $m\\ge n+1$, and a subgroup of rank $n+1$ under the same code addition would give a counterexample of the prescribed size.",
+      "id": "prescribed-counterexample",
+      "lean_fragment": "(∀ U : Set W, IsLinearCode U → Nat.card ↥U ≤ 2 ^ n) ∧\n    (∃ U : Set W, IsLinearCode U ∧ Nat.card ↥U = 2 ^ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd956db34488b3783c986c3e8845cce0eadaf002",
+  "reading": {
+    "en": {
+      "contribution": "The formalization asks for both a uniform upper bound and a code attaining it in every dimension. The proposed maximum is two raised to the ambient dimension. A failure of the bound yields a code of exactly twice that size by restricting the same addition to a subgroup of suitable rank.",
+      "credit": "Michael Braun, Tuvi Etzion and Alexander Vardy posed the binary question and proved attainment in their 2011 preprint. Pranab Basu and Navin Kashyap later recorded the conjecture over arbitrary finite fields and proved the upper bound under the additional assumption of closure under intersections.",
+      "motivation": "A linear subspace code uses subspaces as codewords and a group operation whose translations preserve subspace distance. The question asks how many codewords such a code can have when the ambient space is over the field with two elements.",
+      "statement": "Prove that for every nonnegative integer $n$, the maximum cardinality of a linear subspace code in $\\mathbb F_2^n$ is $2^n$, or exhibit a nonnegative integer $n$ and a linear subspace code in $\\mathbb F_2^n$ with exactly $2^{n+1}$ codewords.\n\nTheorem Six gives a code of size $2^n$ in every dimension by taking the spans of subsets of a basis and using symmetric difference on the basis subsets. Thus the assertion to prove is that every binary linear subspace code $\\mathcal U$ in ambient dimension $n$ satisfies $|\\mathcal U|\\le 2^n$. A larger code would have cardinality $2^m$ for some $m\\ge n+1$, and a subgroup of rank $n+1$ under the same code addition would give a counterexample of the prescribed size.",
+      "title": "Braun–Etzion–Vardy’s open problem on the maximum size of binary linear subspace codes"
+    },
+    "zh": {
+      "contribution": "形式化同时要求所有码都满足统一上界，并要求每个环境维数都有达到上界的码。所猜最大基数为二的环境维数次幂。若上界不成立，将同一码加法限制到适当秩的子群，就得到恰有该基数两倍的码。",
+      "credit": "Michael Braun、Tuvi Etzion 和 Alexander Vardy 在二〇一一年预印本中提出二元问题，并证明所猜基数可达到。Pranab Basu 和 Navin Kashyap 后来记录了任意有限域上的猜想，并在码对交封闭的附加条件下证明了上界。",
+      "motivation": "线性子空间码以子空间为码字，并要求码加法的平移保持子空间距离。原题询问在二元向量空间中，这种码最多能有多少个码字。",
+      "statement": "证明对每个非负整数 $n$，$\\mathbb F_2^n$ 中线性子空间码的最大基数是 $2^n$，或者给出一个非负整数 $n$ 和一个 $\\mathbb F_2^n$ 中恰有 $2^{n+1}$ 个码字的线性子空间码。\n\n定理六取一组基的各个子集所张成的子空间，用基子集的对称差定义码加法，从而在每个维数中都给出大小为 $2^n$ 的码。因此，待证断言是环境维数为 $n$ 的每个二元线性子空间码 $\\mathcal U$ 都满足 $|\\mathcal U|\\le 2^n$。若存在更大的码，其基数必为 $2^m$，其中 $m\\ge n+1$。在同一码加法下取秩为 $n+1$ 的子群，即得到原问要求的大小的反例。",
+      "title": "Braun–Etzion–Vardy 二元线性子空间码的最大基数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070354-E00F-BraunEtzionVardyMaximumBinaryLinearSubspaceCodeSize",
+  "review_scope": {
+    "boundary_cases": "Dimension zero has only the zero subspace. Its singleton code is admissible, meets the bound and has no larger competitor.",
+    "correspondence": {
+      "conclusion": "The target requires that every admissible code obey the proposed bound and that some admissible code attain it in each dimension.",
+      "correspondence": "Theorem Six gives attainment, and the binary vector space structure on each code group allows restriction to the subgroup size requested by the source whenever the bound fails.",
+      "definitions": "Equation One defines subspace distance. Definitions Two and Three require the zero subspace, abelian group addition, self-inversion and distance-preserving translations.",
+      "hypotheses": "The ambient field has two elements and the dimension is any natural number. The same closed operation satisfies all the code laws for the chosen set.",
+      "reviewer": "site-review-6FAu7zg_CSQkyXVNWwuSeMgyO_gS6fAbI3R_JIDwM_A",
+      "scope": "The review concerns the separately posed binary cardinality problem. The neighboring dimension-layer question assumes the ambient space is a codeword. The later finite-field generalization is separately indexed.",
+      "source_statement": "Open Problem One of Section Five on printed page fifteen asks for the sharp binary maximum or an example with exactly twice the proposed size."
+    },
+    "dependencies": "The target imports Mathlib. The source correspondence uses Equation One, Definitions Two and Three, Proposition Two and Theorem Six in the fixed preprint.",
+    "domains": "Dimensions are natural numbers. Codewords are actual submodules of the finite vector space over the field with two elements. A code is a finite set of such submodules.",
+    "nonvacuity": "The coordinate-span construction in Theorem Six exhibits an admissible code in every dimension and attains the proposed size.",
+    "preparer": "site-publication-bd956db34488b3783c986c3e8845cce0eadaf002",
+    "reviewer": "site-review-6FAu7zg_CSQkyXVNWwuSeMgyO_gS6fAbI3R_JIDwM_A",
+    "source_sha256": "8e6e1654a30411d2f92a087007beb4c8985f2c43114cdd4bbccd3ce486c57286",
+    "target_digest": "96d3f6a2c5ed94bbfe3edabe4dc33c8204ab19930e0cc1f7b19bec4e4a1b3418"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Braun",
+      "Tuvi Etzion",
+      "Alexander Vardy"
+    ],
+    "locator": "Open Problem One in Section Five on page fifteen of the first arXiv version of Linearity and Complements in Projective Space. Section Three introduces the question and the binary code axioms on pages seven to ten.",
+    "path": "README.md",
+    "prior_credit": "Michael Braun, Tuvi Etzion and Alexander Vardy posed the binary problem and proved attainment by a coordinate construction. Pranab Basu and Navin Kashyap later recorded the formulation over all finite fields, credited the original authors, and proved the upper bound for codes closed under intersection.",
+    "revision": "bd956db34488b3783c986c3e8845cce0eadaf002",
+    "sha256": "8e6e1654a30411d2f92a087007beb4c8985f2c43114cdd4bbccd3ce486c57286"
+  },
+  "source_digest": "8e6e1654a30411d2f92a087007beb4c8985f2c43114cdd4bbccd3ce486c57286",
+  "sources": {
+    "README.md": {
+      "sha256": "8e6e1654a30411d2f92a087007beb4c8985f2c43114cdd4bbccd3ce486c57286"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    let W := Submodule (ZMod 2) (Fin n → ZMod 2)\n    let dS : W → W → ℤ := fun X Y =>\n      (Module.finrank (ZMod 2) X : ℤ) + Module.finrank (ZMod 2) Y -\n        2 * Module.finrank (ZMod 2) ↥(X ⊓ Y)\n    let IsLinearCode : Set W → Prop := fun U =>\n      ∃ hzero : (⊥ : W) ∈ U, ∃ op : U → U → U,\n        let zero : U := ⟨⊥, hzero⟩\n        (∀ x y z : U, op (op x y) z = op x (op y z)) ∧\n        (∀ x y : U, op x y = op y x) ∧\n        (∀ x : U, op zero x = x ∧ op x zero = x) ∧\n        (∀ x : U, op x x = zero) ∧\n        (∀ x y z : U, dS (op x y).val (op x z).val = dS y.val z.val)\n    (∀ U : Set W, IsLinearCode U → Nat.card ↥U ≤ 2 ^ n) ∧\n    (∃ U : Set W, IsLinearCode U ∧ Nat.card ↥U = 2 ^ n)\n",
+    "state": "preparing",
+    "target_digest": "96d3f6a2c5ed94bbfe3edabe4dc33c8204ab19930e0cc1f7b19bec4e4a1b3418"
+  },
+  "target_id": "proposition"
+}
