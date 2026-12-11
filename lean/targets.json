@@ -24,6 +24,30 @@
           "value": "此题要求确定二元向量空间中由子空间作为码字、且码加法平移保持子空间距离的码的精确最大基数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero has only the zero subspace. Its singleton code is admissible, meets the bound and has no larger competitor.",
+        "correspondence": {
+          "conclusion": "The target requires that every admissible code obey the proposed bound and that some admissible code attain it in each dimension.",
+          "correspondence": "Theorem Six gives attainment, and the binary vector space structure on each code group allows restriction to the subgroup size requested by the source whenever the bound fails.",
+          "definitions": "Equation One defines subspace distance. Definitions Two and Three require the zero subspace, abelian group addition, self-inversion and distance-preserving translations.",
+          "hypotheses": "The ambient field has two elements and the dimension is any natural number. The same closed operation satisfies all the code laws for the chosen set.",
+          "reviewer": "site-review-6FAu7zg_CSQkyXVNWwuSeMgyO_gS6fAbI3R_JIDwM_A",
+          "scope": "The review concerns the separately posed binary cardinality problem. The neighboring dimension-layer question assumes the ambient space is a codeword. The later finite-field generalization is separately indexed.",
+          "source_statement": "Open Problem One of Section Five on printed page fifteen asks for the sharp binary maximum or an example with exactly twice the proposed size."
+        },
+        "dependencies": "The target imports Mathlib. The source correspondence uses Equation One, Definitions Two and Three, Proposition Two and Theorem Six in the fixed preprint.",
+        "domains": "Dimensions are natural numbers. Codewords are actual submodules of the finite vector space over the field with two elements. A code is a finite set of such submodules.",
+        "evidence": {
+          "audit_sha256": "61b20946d09075d7c80eb33f93fa17f6c17925f7d52d5479a02c3b3820721f4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "df99ccc40a9ed2b9860599156ea78c887076e42a87866845e1610218fa770647"
+        },
+        "nonvacuity": "The coordinate-span construction in Theorem Six exhibits an admissible code in every dimension and attains the proposed size.",
+        "preparer": "site-publication-bd956db34488b3783c986c3e8845cce0eadaf002",
+        "reviewer": "site-review-6FAu7zg_CSQkyXVNWwuSeMgyO_gS6fAbI3R_JIDwM_A",
+        "source_sha256": "8e6e1654a30411d2f92a087007beb4c8985f2c43114cdd4bbccd3ce486c57286",
+        "target_digest": "96d3f6a2c5ed94bbfe3edabe4dc33c8204ab19930e0cc1f7b19bec4e4a1b3418"
+      },
       "source": {
         "authors": [
           "Michael Braun",
@@ -36,7 +60,7 @@
         "revision": "bd956db34488b3783c986c3e8845cce0eadaf002",
         "sha256": "8e6e1654a30411d2f92a087007beb4c8985f2c43114cdd4bbccd3ce486c57286"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "96d3f6a2c5ed94bbfe3edabe4dc33c8204ab19930e0cc1f7b19bec4e4a1b3418"
     }
   }
